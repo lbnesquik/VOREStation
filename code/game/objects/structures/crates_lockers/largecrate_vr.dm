@@ -150,3 +150,29 @@
 	name = "A pair of Great tits"
 	desc = "You can hear two round things inside"
 	starts_with = list (/mob/living/simple_mob/animal/passive/bird/azure_tit/great, /mob/living/simple_mob/animal/passive/bird/azure_tit/great)
+
+/obj/structure/largecrate/mecha
+	name = "exosuit crate"
+	desc = "A hefty industrial crate. Something inside is giving off a faint hum."
+	icon_state = "vehiclecrate"
+	var/mech_type = null
+	var/list/mech_equipment = list()
+
+/obj/structure/largecrate/mecha/attackby(obj/item/W as obj, mob/user as mob)
+	if(W.has_tool_quality(TOOL_CROWBAR) && mech_type)
+		var/obj/mecha/M = new mech_type(loc)
+		for(var/equipment_path in mech_equipment)
+			var/obj/item/mecha_parts/mecha_equipment/ME = new equipment_path
+			ME.attach(M)
+	..()
+
+/obj/structure/largecrate/mecha/ripley
+	name = "APLU \"Ripley\" crate"
+	desc = "A hefty industrial crate. Contains a fully assembled Ripley APLU with a hydraulic clamp."
+	mech_type = /obj/mecha/working/ripley
+	mech_equipment = list(/obj/item/mecha_parts/mecha_equipment/tool/hydraulic_clamp)
+
+/obj/structure/largecrate/mecha/odysseus
+	name = "\"Odysseus\" crate"
+	desc = "A hefty crate stamped with the Vey-Medical logo. Contains a fully assembled Odysseus with mounted medical equipment."
+	mech_type = /obj/mecha/medical/odysseus/loaded

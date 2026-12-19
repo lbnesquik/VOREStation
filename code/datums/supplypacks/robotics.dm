@@ -240,6 +240,75 @@
 	containertype = /obj/structure/largecrate/vehicle/quadtrailer
 	containername = "ATV Trailer Crate"
 
+/datum/supply_pack/robotics/mecha_ripley_crate
+	name = "Exosuit Crate (\"Ripley\" APLU)"
+	desc = "A fully assembled Ripley Power-Loader exosuit, complete with a hydraulic clamp. One exosuit per crate."
+	contains = list()
+	cost = 600
+	containertype = /obj/structure/largecrate/mecha/ripley
+	containername = "APLU \"Ripley\" Exosuit Crate"
+
+/datum/supply_pack/robotics/mecha_odysseus_crate
+	name = "Exosuit Crate (\"Odysseus\")"
+	desc = "A fully assembled Odysseus Medical Response exosuit, equipped with two mounted sleepers and a syringe gun. One exosuit per crate."
+	contains = list()
+	cost = 5000
+	containertype = /obj/structure/largecrate/mecha/odysseus
+	containername = "\"Odysseus\" Exosuit Crate"
+
+/datum/supply_pack/robotics/mecha_mining_crate
+	name = "Mecha Mining Gear Crate"
+	desc = "A collection of exosuit-mounted mining equipment: a hydraulic clamp, a drill, and a mounted ore scanner."
+	contains = list(
+			/obj/item/mecha_parts/mecha_equipment/tool/hydraulic_clamp,
+			/obj/item/mecha_parts/mecha_equipment/tool/drill,
+			/obj/item/mecha_parts/mecha_equipment/tool/orescanner
+			)
+	cost = 100
+	containertype = /obj/structure/closet/crate/science
+	containername = "Mecha Mining Gear Crate"
+
+/datum/supply_pack/robotics/mecha_engineering_crate
+	name = "Mecha Engineering Gear Crate"
+	desc = "A collection of exosuit-mounted engineering equipment: a cable layer, an inflatable deployment mechanism, a pneumatic wrench, a welding laser, a mounted RCD, and an extinguisher."
+	contains = list(
+			/obj/item/mecha_parts/mecha_equipment/tool/cable_layer,
+			/obj/item/mecha_parts/mecha_equipment/tool/powertool/inflatables,
+			/obj/item/mecha_parts/mecha_equipment/tool/powertool,
+			/obj/item/mecha_parts/mecha_equipment/tool/powertool/welding,
+			/obj/item/mecha_parts/mecha_equipment/tool/rcd,
+			/obj/item/mecha_parts/mecha_equipment/tool/extinguisher
+			)
+	cost = 150
+	containertype = /obj/structure/closet/crate/science
+	containername = "Mecha Engineering Gear Crate"
+
+/datum/supply_pack/robotics/mecha_medical_crate
+	name = "Mecha Medical Gear Crate"
+	desc = "A collection of exosuit-mounted medical equipment: a mounted sleeper, a syringe gun, and a crisis dronebay."
+	contains = list(
+			/obj/item/mecha_parts/mecha_equipment/tool/sleeper,
+			/obj/item/mecha_parts/mecha_equipment/tool/syringe_gun,
+			/obj/item/mecha_parts/mecha_equipment/crisis_drone
+			)
+	cost = 100
+	containertype = /obj/structure/closet/crate/veymed
+	containername = "Mecha Medical Gear Crate"
+
+/datum/supply_pack/robotics/mecha_utility_crate
+	name = "Mecha Utility Gear Crate"
+	desc = "A collection of general-purpose exosuit equipment: a passenger compartment, an ion jetpack, a repair droid, an energy relay, and an auxiliary storage bay."
+	contains = list(
+			/obj/item/mecha_parts/mecha_equipment/tool/passenger,
+			/obj/item/mecha_parts/mecha_equipment/tool/jetpack,
+			/obj/item/mecha_parts/mecha_equipment/repair_droid,
+			/obj/item/mecha_parts/mecha_equipment/tesla_energy_relay,
+			/obj/item/mecha_parts/mecha_equipment/storage
+			)
+	cost = 120
+	containertype = /obj/structure/closet/crate/science
+	containername = "Mecha Utility Gear Crate"
+
 /datum/supply_pack/robotics/mecha_gopher
 	name = "Circuit Crate (\"Gopher\" APLU)"
 	desc = "A set of standard core components for a Gopher micro-mech. Requires Robotics access."
