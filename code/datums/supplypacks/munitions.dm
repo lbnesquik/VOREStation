@@ -121,6 +121,18 @@
 	containername = "Electromagnetic weapons crate"
 	access = ACCESS_ARMORY
 
+/datum/supply_pack/munitions/pistol_whisper
+	name = "Weapons - Whisper"
+	desc = "Compact, cheap pistol. Requires Armory access."
+	contains = list(
+			/obj/item/gun/projectile/pistol = 1
+			)
+	cost = 40
+	containertype = /obj/structure/closet/crate/secure/lawson
+	containername = "Whisper pistol crate"
+	access = ACCESS_ARMORY
+
+
 /datum/supply_pack/munitions/ionpistols
 	name = "Weapons - Electromagnetic Pulse pistols"
 	desc = "A pair of EMP pistols and low-power EMP grenades. Requires Armory access."
