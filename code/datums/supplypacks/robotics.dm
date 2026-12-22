@@ -318,3 +318,27 @@
 	containertype = /obj/structure/closet/crate/secure
 	containername = "Advanced Robolimb Blueprint Crate"
 	access = ACCESS_ROBOTICS
+
+/datum/supply_pack/robotics/mecha_equipment
+	name = "Micro Mech - Security Equipment"
+	desc = "A micro taser and collection of micro weapons. Requires Robotics access."
+	contains = list(
+			/obj/item/mecha_parts/mecha_equipment/weapon/energy/microtaser = 2,
+			/obj/item/mecha_parts/mecha_equipment/weapon/ballistic/missile_rack/grenade/microflashbang = 1
+			)
+	cost = 75
+	containertype = /obj/structure/closet/crate/secure/science
+	containername = "Micro Mech - Security Equipment Crate"
+	access = ACCESS_ROBOTICS
+
+/datum/supply_pack/robotics/mecha_gopher_equipment
+	name = "Micro Mech - Excavation Equipment"
+	desc = "A pair of micro drill and ore scoop for mining operations. Requires Robotics access."
+	contains = list(
+			/obj/item/mecha_parts/mecha_equipment/mecha/gopher/drill = 2,
+			/obj/item/mecha_parts/mecha_equipment/mecha/gopher/scoop = 2
+			)
+	cost = 80
+	containertype = /obj/structure/closet/crate/secure/cybersolutions
+	containername = "Micro Mech - Excavation Equipment Crate"
+	access = ACCESS_ROBOTICS
