@@ -468,6 +468,49 @@
 		M.forced_psay = FALSE
 		M.me_verb(message)
 
+///// SLOOC /////
+
+/mob/verb/slooc(message as text)
+	set name = "SLOOC"
+	set desc = "Send a message to people within your range (similar to LOOC but uses tile range 1 like Subtle)"
+	set hidden = TRUE
+
+	if(forced_psay)
+		psay(message)
+		return
+
+	message = sanitize_or_reflect(message,src)
+	if(!message)
+		return
+
+	client?.stop_thinking()
+
+	var/vis = get_mobs_and_objs_in_view_fast(get_turf(src),1,2) // Tile range of 1, like Subtle viewing
+	var/list/vis_mobs = vis["mobs"]
+	var/list/vis_objs = vis["objs"]
+
+	for(var/mob/M as anything in vis_mobs)
+		if(isnewplayer(M))
+			continue
+		if(src.client && M && !(get_z(src) == get_z(M)))
+			message = span_multizsay("[message]")
+		if(isobserver(M) && (!M.read_preference(/datum/preference/toggle/ghost_see_whisubtle) || \
+			(!(read_preference(/datum/preference/toggle/whisubtle_vis) || (isbelly(M.loc) && src == M.loc:owner)) && !check_rights_for(M.client, R_HOLDER))))
+			spawn(0)
+				M.show_message(span_emote_subtle(span_bold("[src]") + " " + span_italics("does something too subtle for you to see.")), 2)
+		else
+			spawn(0)
+				M.show_message(message, 2)
+				if(M.read_preference(/datum/preference/toggle/subtle_sounds))
+					M << sound('sound/talksounds/subtle_sound.ogg', volume = 50)
+
+	for(var/obj/o in contents)
+	vis_objs |= o
+
+	for(var/obj/O as anything in vis_objs)
+		spawn(0)
+			O.see_emote(src, message, 2)
+
 /mob/living/verb/player_narrate(message as message)
 	set name = "Narrate (Player)"
 	set desc = "Narrate an action or event! An alternative to emoting, for when your emote shouldn't start with your name!"
